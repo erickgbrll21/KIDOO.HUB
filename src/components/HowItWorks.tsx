@@ -247,7 +247,7 @@ export function HowItWorks() {
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
-          <SectionLabel index="02">COMO A KIDOO OPERA</SectionLabel>
+          <SectionLabel index="03">COMO A KIDOO OPERA</SectionLabel>
           <h2 className="mt-6 max-w-3xl font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[1] font-bold tracking-[-0.04em]">
             <span className="block">Do tráfego ao atendimento.</span>
             <span className="block text-moss/40">Um único ciclo.</span>

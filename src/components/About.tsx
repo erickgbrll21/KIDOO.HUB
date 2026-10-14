@@ -14,7 +14,7 @@ export function About() {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
-            <SectionLabel index="04">SOBRE</SectionLabel>
+            <SectionLabel index="05">SOBRE</SectionLabel>
             <h2 className="mt-6 font-display text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.95] font-bold tracking-[-0.045em]">
               Somos a KIDOO HUB.
             </h2>

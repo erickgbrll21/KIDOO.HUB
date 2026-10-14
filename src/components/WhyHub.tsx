@@ -80,7 +80,7 @@ export function WhyHub() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <SectionLabel index="03">CONCEITO</SectionLabel>
+            <SectionLabel index="04">CONCEITO</SectionLabel>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,12vw,6rem)] leading-[0.95] font-bold tracking-[-0.05em]">
               Por que <span className="caret">HUB?</span>
             </h2>

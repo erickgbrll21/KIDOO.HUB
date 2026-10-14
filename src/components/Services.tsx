@@ -59,7 +59,7 @@ export function Services() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8">
-            <SectionLabel index="01">SOLUÇÕES</SectionLabel>
+            <SectionLabel index="02">SOLUÇÕES</SectionLabel>
             <h2 className="mt-6 font-display text-[clamp(2rem,8vw,4rem)] leading-[1.05] font-bold tracking-[-0.04em]">
               <span className="block">Um HUB. Diferentes soluções.</span>
               <span className="block text-moss/40">Um único objetivo.</span>
