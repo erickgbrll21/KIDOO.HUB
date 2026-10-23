@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono, Poppins } from "next/font/google";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -27,10 +28,22 @@ const serif = Instrument_Serif({
   style: "italic",
 });
 
+const description =
+  "A KIDOO HUB conecta Inteligência Artificial, desenvolvimento e tráfego pago para construir operações digitais mais inteligentes, eficientes e preparadas para crescer.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kidoohub.com.br"),
   title: "KIDOO HUB — Technology & Growth Hub",
-  description:
-    "A KIDOO HUB conecta Inteligência Artificial, desenvolvimento e tráfego pago para construir operações digitais mais inteligentes, eficientes e preparadas para crescer.",
+  description,
+  openGraph: {
+    title: "KIDOO HUB — Technology & Growth Hub",
+    description,
+    images: ["/og-image.png"],
+    locale: "pt_BR",
+    type: "website",
+    url: "https://kidoohub.com.br",
+    siteName: "KIDOO HUB",
+  },
 };
 
 export const viewport: Viewport = {
@@ -46,7 +59,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <WhatsAppButton />
+      </body>
     </html>
   );
 }

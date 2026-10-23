@@ -12,6 +12,20 @@ const GARGALOS = [
 
 const VOLUMES = ["Até 20 contatos/dia", "De 20 a 100 contatos/dia", "Mais de 100 contatos/dia"] as const;
 
+type JanelaComPixel = Window & {
+  fbq?: (command: "track", event: string, params?: Record<string, string>) => void;
+  gtag?: (command: "event", event: string, params?: Record<string, string>) => void;
+};
+
+function formatarCnpj(valor: string) {
+  const digitos = valor.replace(/\D/g, "").slice(0, 14);
+  return digitos
+    .replace(/^(\d{2})(\d)/, "$1.$2")
+    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+    .replace(/\.(\d{3})(\d)/, ".$1/$2")
+    .replace(/(\d{4})(\d)/, "$1-$2");
+}
+
 const inputClass =
   "mt-1 w-full rounded-xl border border-moss/15 bg-white px-3 py-2 text-sm text-moss outline-none transition-colors placeholder:text-moss/35 focus:border-moss";
 
@@ -22,6 +36,7 @@ export function ContactForm() {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [empresa, setEmpresa] = useState("");
+  const [cnpj, setCnpj] = useState("");
   const [gargalos, setGargalos] = useState<string[]>([]);
   const [volume, setVolume] = useState("");
   const [erro, setErro] = useState("");
@@ -36,7 +51,7 @@ export function ContactForm() {
     const nomeLimpo = nome.trim();
     const empresaLimpa = empresa.trim();
     const digitos = whatsapp.replace(/\D/g, "");
-    if (!nomeLimpo) {
+    if (nomeLimpo.length < 2) {
       setErro("Informe seu nome.");
       return;
     }
@@ -44,8 +59,13 @@ export function ContactForm() {
       setErro("Informe o WhatsApp comercial com DDD.");
       return;
     }
-    if (!empresaLimpa) {
+    if (empresaLimpa.length < 2) {
       setErro("Informe o nome da empresa ou o segmento.");
+      return;
+    }
+    const cnpjDigitos = cnpj.replace(/\D/g, "");
+    if (cnpjDigitos && cnpjDigitos.length !== 14) {
+      setErro("O CNPJ precisa ter 14 dígitos, ou deixe o campo em branco.");
       return;
     }
     if (gargalos.length === 0) {
@@ -53,18 +73,40 @@ export function ContactForm() {
       return;
     }
     setErro("");
+
+    void fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        nome: nomeLimpo,
+        whatsapp: whatsapp.trim(),
+        empresa: empresaLimpa,
+        gargalos,
+        volume: volume || null,
+        cnpj: cnpjDigitos || null,
+      }),
+    }).catch((err) => console.error("Erro de background lead:", err));
+
+    const pixel = window as JanelaComPixel;
+    pixel.fbq?.("track", "Lead", { content_name: "Formulário de Contato Site" });
+    pixel.gtag?.("event", "generate_lead", { event_category: "Engajamento", event_label: empresaLimpa });
+
     const corpo = [
       "Olá, KIDOO HUB! Vim pelo site.",
       "",
       `Nome: ${nomeLimpo}`,
       `WhatsApp comercial: ${whatsapp.trim()}`,
       `Empresa / segmento: ${empresaLimpa}`,
+      cnpjDigitos ? `CNPJ: ${cnpj}` : null,
       "",
       "Principal gargalo:",
       ...gargalos.map((item) => `- ${item}`),
       "",
       `Volume de atendimentos/dia: ${volume || "não informado"}`,
-    ].join("\n");
+    ]
+      .filter((linha) => linha !== null)
+      .join("\n");
     const url = `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(corpo)}`;
     const janela = window.open(url, "_blank", "noopener,noreferrer");
     if (!janela) window.location.href = url;
@@ -131,6 +173,25 @@ export function ContactForm() {
           onChange={(event) => setEmpresa(event.target.value)}
           className={inputClass}
         />
+      </label>
+
+      <label htmlFor="contato-cnpj" className="block text-[13px] font-medium text-white">
+        CNPJ da empresa <span className="font-normal text-white/55">(opcional)</span>
+        <input
+          id="contato-cnpj"
+          name="cnpj"
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder="00.000.000/0000-00"
+          aria-describedby="contato-cnpj-ajuda"
+          value={cnpj}
+          onChange={(event) => setCnpj(formatarCnpj(event.target.value))}
+          className={inputClass}
+        />
+        <span id="contato-cnpj-ajuda" className="mt-1 block text-start text-[11px] leading-tight text-white/60">
+          Informe caso deseje um diagnóstico prévio com dados da sua operação.
+        </span>
       </label>
 
       <fieldset className="flex flex-col gap-1.5">
