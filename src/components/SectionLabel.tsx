@@ -5,10 +5,10 @@ type SectionLabelProps = {
 };
 
 export function SectionLabel({ index, children, tone = "dark" }: SectionLabelProps) {
-  const muted = tone === "dark" ? "text-moss/45" : "text-white/50";
-  const line = tone === "dark" ? "bg-moss/20" : "bg-white/25";
+  const muted = tone === "dark" ? "text-musgo" : "text-white/80";
+  const line = tone === "dark" ? "bg-linha" : "bg-white/40";
   return (
-    <p className={`flex items-center gap-4 font-mono text-[11px] tracking-[0.22em] ${muted}`}>
+    <p className={`flex items-center gap-4 text-xs font-semibold tracking-[0.08em] ${muted}`}>
       <span>{index}</span>
       <span className={`h-px w-10 ${line}`} />
       <span>{children}</span>

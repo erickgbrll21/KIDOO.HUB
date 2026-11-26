@@ -1,19 +1,21 @@
-import Image from "next/image";
-import logo from "../../public/brand/kidoo-hub.png";
-
 type LogoProps = {
   tone?: "dark" | "light";
   className?: string;
   priority?: boolean;
 };
 
+const SRC = {
+  dark: "/marca/kidoo-wordmark-verde.svg",
+  light: "/marca/kidoo-wordmark-branco.svg",
+};
+
 export function Logo({ tone = "dark", className = "h-8 w-auto", priority = false }: LogoProps) {
   return (
-    <Image
-      src={logo}
-      alt="KIDOO HUB"
-      priority={priority}
-      className={`${tone === "light" ? "brightness-0 invert" : ""} ${className}`}
+    <img
+      src={tone === "light" ? SRC.light : SRC.dark}
+      alt="Kidoo Hub"
+      className={className}
+      fetchPriority={priority ? "high" : "auto"}
     />
   );
 }

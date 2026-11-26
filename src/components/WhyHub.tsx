@@ -1,157 +1,184 @@
+import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
-function MetaIcon() {
+function Check({ lido = false }: { lido?: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden>
-      <path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" />
+    <svg viewBox="0 0 18 10" className={`h-2.5 w-4 ${lido ? "text-folha" : "text-moss/35"}`} aria-hidden>
+      <path d="m1 5 3.5 3.5L11 2M7 8.5 13.5 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function CodeIcon() {
+export function ForaDoHorario() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden
-    >
-      <path d="m18 16 4-4-4-4" />
-      <path d="m6 8-4 4 4 4" />
-      <path d="m14.5 4-5 16" />
-    </svg>
+    <div className="flex h-full flex-col justify-between" aria-hidden>
+      <div className="flex items-center justify-between font-mono text-[11px] text-moss/45">
+        <span>SÁB · 23:47</span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-moss/25" />
+          loja fechada
+        </span>
+      </div>
+      <div className="space-y-2.5">
+        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[13px] shadow-[0_10px_24px_-18px_rgb(53_63_52/0.5)]">
+          Oi! Vocês atendem amanhã?
+          <span className="mt-1 flex items-center justify-end gap-1 text-[10px] text-moss/40">
+            23:47 <Check />
+          </span>
+        </div>
+        <div className="max-w-[70%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[13px] shadow-[0_10px_24px_-18px_rgb(53_63_52/0.5)]">
+          Alguém aí?
+          <span className="mt-1 flex items-center justify-end gap-1 text-[10px] text-moss/40">
+            00:12 <Check />
+          </span>
+        </div>
+      </div>
+      <span className="self-start rounded-full border border-dashed border-moss/25 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-moss/50 uppercase">
+        Sem resposta
+      </span>
+    </div>
   );
 }
 
-function BotIcon() {
+export function DepoisDoPreco() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden
-    >
-      <path d="M12 8V4H8" />
-      <rect width="16" height="12" x="4" y="8" rx="2" />
-      <path d="M2 14h2" />
-      <path d="M20 14h2" />
-      <path d="M15 13v2" />
-      <path d="M9 13v2" />
-    </svg>
+    <div className="flex h-full flex-col justify-end gap-2.5 text-[13px]" aria-hidden>
+      <div className="max-w-[80%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 shadow-[0_10px_24px_-18px_rgb(53_63_52/0.5)]">
+        Quanto custa a avaliação?
+      </div>
+      <div className="flex items-center gap-2 py-1 font-mono text-[10px] tracking-[0.12em] text-moss/40 uppercase">
+        <span className="h-px flex-1 bg-moss/15" />
+        horas depois
+        <span className="h-px flex-1 bg-moss/15" />
+      </div>
+      <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-moss px-3.5 py-2.5 text-white">
+        Oi! Desculpe a demora, segue o valor…
+        <span className="mt-1 flex items-center justify-end gap-1 text-[10px] text-white/55">
+          visualizado <Check lido />
+        </span>
+      </div>
+      <span className="self-start rounded-full border border-dashed border-moss/25 px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-moss/50 uppercase">
+        Cliente sumiu
+      </span>
+    </div>
   );
 }
 
-const GAPS = [
+const CONVERSAS = [
+  { nome: "Agendamento", msg: "Consigo remarcar para…", n: 4 },
+  { nome: "Novo contato", msg: "Vocês aceitam cartão?", n: 2 },
+  { nome: "Confirmação", msg: "Vou sim, até amanhã", n: 1 },
+  { nome: "Orçamento", msg: "Me manda os horários", n: 3 },
+];
+
+function EquipeNoLimite() {
+  return (
+    <div className="flex h-full flex-col gap-2" aria-hidden>
+      {CONVERSAS.map((c) => (
+        <div key={c.nome} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 shadow-[0_10px_24px_-18px_rgb(53_63_52/0.5)]">
+          <span className="h-7 w-7 shrink-0 rounded-full bg-moss/10" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12px] font-semibold">{c.nome}</span>
+            <span className="block truncate text-[11px] text-moss/50">{c.msg}</span>
+          </span>
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-folha px-1.5 text-[10px] font-bold text-white">
+            {c.n}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+type Ponto = {
+  index: string;
+  tag: string;
+  titulo: string;
+  texto: string;
+  visual: ReactNode;
+};
+
+const PONTOS: Ponto[] = [
   {
-    code: "ADS",
-    icon: MetaIcon,
-    text: "Uma campanha pode gerar milhares de acessos, mas precisa de uma boa experiência para converter.",
+    index: "01",
+    tag: "FORA DO HORÁRIO",
+    titulo: "A mensagem chega quando ninguém está olhando.",
+    texto: "À noite e no fim de semana o cliente escreve, espera e procura outro lugar.",
+    visual: <ForaDoHorario />,
   },
   {
-    code: "DEV",
-    icon: CodeIcon,
-    text: "Uma Landing Page pode converter, mas precisa de pessoas chegando até ela.",
+    index: "02",
+    tag: "DEPOIS DO PREÇO",
+    titulo: "O cliente some quando a resposta demora.",
+    texto: "Quem pergunta o valor está decidindo agora. Horas depois, a conversa já esfriou.",
+    visual: <DepoisDoPreco />,
   },
   {
-    code: "IA",
-    icon: BotIcon,
-    text: "Um lead pode demonstrar interesse, mas precisa ser atendido rapidamente.",
+    index: "03",
+    tag: "EQUIPE NO LIMITE",
+    titulo: "Um WhatsApp para atender, agendar e apagar incêndio.",
+    texto: "A equipe divide o dia entre o balcão e o celular, e alguém sempre fica esperando.",
+    visual: <EquipeNoLimite />,
   },
 ];
 
-const STAGES = [
-  { index: "01", word: "Tráfego", verb: "atrai." },
-  { index: "02", word: "Desenvolvimento", verb: "converte." },
-  { index: "03", word: "Automação", verb: "atende." },
-];
+const RESPOSTA = ["Responde em segundos", "24 horas por dia", "Texto ou áudio"];
 
 export function WhyHub() {
   return (
-    <section id="por-que-hub" className="relative py-20 lg:py-36">
+    <section id="por-que-hub" className="relative border-t border-moss/10 py-20 lg:py-36">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <SectionLabel index="04">CONCEITO</SectionLabel>
-            <h2 className="mt-6 font-display text-[clamp(2.4rem,12vw,6rem)] leading-[0.95] font-bold tracking-[-0.05em]">
-              Por que <span className="caret">HUB?</span>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-8">
+            <SectionLabel index="04">POR QUE AGORA</SectionLabel>
+            <h2 className="mt-6 font-display text-[clamp(2rem,8vw,4rem)] leading-[1.05] font-bold tracking-[-0.04em]">
+              <span className="block">A resposta não pode</span>
+              <span className="block text-moss/40">esperar o expediente.</span>
             </h2>
-            <p className="mt-8 max-w-sm font-display text-2xl leading-snug font-medium tracking-[-0.02em] text-moss/80">
-              Porque crescimento digital não acontece em uma única frente.
+          </Reveal>
+          <Reveal className="lg:col-span-4" delay={120}>
+            <p className="text-lg leading-relaxed text-moss/70">
+              Todo dia, conversas que viraram venda em outro lugar começaram no seu WhatsApp.
             </p>
           </Reveal>
-
-          <div className="lg:col-span-7 lg:pt-4">
-            <ul className="divide-y divide-moss/10 border-y border-moss/10">
-              {GAPS.map((g, i) => (
-                <Reveal as="li" key={g.code} delay={i * 100} className="flex gap-6 py-7">
-                  <div className="flex w-12 shrink-0 flex-col items-center gap-2">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-moss text-white">
-                      <g.icon />
-                    </span>
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-moss/40">{g.code}</span>
-                  </div>
-                  <p className="pt-1.5 text-lg leading-relaxed text-moss/75">{g.text}</p>
-                </Reveal>
-              ))}
-            </ul>
-            <Reveal delay={300}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed">
-                É por isso que a <strong className="font-semibold">KIDOO</strong> conecta diferentes
-                especialidades dentro de uma mesma estrutura.
-              </p>
-            </Reveal>
-          </div>
         </div>
 
-        {/* Four-stage visual */}
-        <Reveal delay={100} className="mt-20 lg:mt-28">
-          <div className="grid gap-4 md:grid-cols-3">
-            {STAGES.map((s, i) => (
-              <div key={s.index} className="relative">
-                <div className="h-full rounded-[1.5rem] border border-moss/12 bg-white p-7">
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-moss/40">{s.index}</span>
-                  <p className="mt-10 font-display text-[clamp(1.8rem,2.8vw,2.4rem)] leading-[1] font-bold tracking-[-0.04em]">
-                    {s.word}
-                    <br />
-                    <span className="text-moss/40">{s.verb}</span>
-                  </p>
+        <div className="mt-16 grid gap-5 lg:grid-cols-3">
+          {PONTOS.map((p, i) => (
+            <Reveal key={p.index} delay={i * 120} className="h-full">
+              <article className="flex h-full flex-col rounded-[1.75rem] border border-moss/12 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-moss/40 hover:shadow-[0_30px_60px_-30px_rgb(53_63_52/0.35)] lg:p-8">
+                <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.2em]">
+                  <span className="text-moss/45">{p.index} —</span>
+                  <span className="rounded-full border border-moss/15 px-3 py-1 text-moss/70">{p.tag}</span>
                 </div>
-                {i < STAGES.length - 1 && (
-                  <span
-                    aria-hidden
-                    className="absolute top-1/2 -right-[22px] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-moss/15 bg-white font-mono text-sm md:flex"
-                  >
-                    →
-                  </span>
-                )}
-                {/* connector down to strategy layer */}
-                <span aria-hidden className="absolute -bottom-4 left-1/2 hidden h-4 w-px bg-moss/30 md:block" />
-              </div>
-            ))}
-          </div>
 
-          <div className="relative mt-4 overflow-hidden rounded-[1.5rem] bg-moss p-7 text-white md:p-9">
-            <div className="bg-dots-light pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-            <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div>
-                <span className="font-mono text-[11px] tracking-[0.2em] text-white/50">04 — CAMADA DE ESTRATÉGIA</span>
-                <p className="mt-6 font-display text-[clamp(1.8rem,3.4vw,3rem)] leading-[1] font-bold tracking-[-0.04em]">
-                  Estratégia <span className="text-white/50">conecta tudo.</span>
-                </p>
-              </div>
-              <p className="font-mono text-[11px] tracking-[0.2em] text-white/50">
-                TECH + STRATEGY + GROWTH
-              </p>
-            </div>
+                <div className="mt-7 h-52 overflow-hidden rounded-2xl bg-moss/[0.045] p-5">{p.visual}</div>
+
+                <h3 className="mt-8 font-display text-2xl leading-tight font-semibold tracking-[-0.025em]">
+                  {p.titulo}
+                </h3>
+                <p className="mt-4 leading-relaxed text-moss/65">{p.texto}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={360}>
+          <div className="mt-5 flex flex-col gap-6 rounded-[1.75rem] bg-moss px-6 py-7 text-white lg:flex-row lg:items-center lg:justify-between lg:px-10">
+            <p className="font-display text-2xl leading-tight font-semibold tracking-[-0.025em]">
+              Com a Kidoo Hub, ninguém fica sem resposta.
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {RESPOSTA.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-white/20 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-white/85 uppercase"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </div>

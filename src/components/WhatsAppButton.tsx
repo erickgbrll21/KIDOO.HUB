@@ -1,13 +1,20 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { CONTACT } from "@/lib/site";
 
 export function WhatsAppButton() {
+  const pathname = usePathname();
+  if (pathname === "/clinicas") return null;
+
   return (
     <a
       href={CONTACT.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Falar com a KIDOO HUB no WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgb(37_211_102/0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+      aria-label="Falar com a Kidoo Hub no WhatsApp"
+      onClick={() => window.fbq?.("track", "Contact")}
+      className="whatsapp-flutuante fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgb(37_211_102/0.35)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
     >
       <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
         <path

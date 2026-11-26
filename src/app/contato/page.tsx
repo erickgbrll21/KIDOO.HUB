@@ -3,11 +3,13 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
 import { SectionLabel } from "@/components/SectionLabel";
+import { metaPagina } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contato — KIDOO HUB",
-  description: "Informe nome, WhatsApp com DDD, empresa e o gargalo de hoje. A KIDOO responde em seguida.",
-};
+export const metadata: Metadata = metaPagina(
+  "/contato",
+  "Raio-X do atendimento",
+  "Conte o gargalo do atendimento no WhatsApp. A Kidoo Hub responde em seguida.",
+);
 
 export default function ContatoPage() {
   return (
@@ -34,11 +36,11 @@ export default function ContatoPage() {
           <SectionLabel index="06" tone="light">
             Contato
           </SectionLabel>
-          <h1 className="mt-3 font-display text-[clamp(1.7rem,2.4vw,2.45rem)] leading-[1.05] font-bold tracking-[-0.04em] text-white">
-            Conta o que está travando o seu digital.
+          <h1 className="mt-3 font-display text-[clamp(1.7rem,2.4vw,2.45rem)] leading-[1.05] font-bold tracking-[-0.02em] text-white">
+            Raio-X do atendimento.
           </h1>
-          <p className="mt-2 max-w-md text-start text-sm leading-snug text-white/75">
-            Nome, WhatsApp e o gargalo de hoje já indicam por onde a KIDOO começa.
+          <p className="mt-2 max-w-md text-start text-sm leading-relaxed text-white/80">
+            Nome, WhatsApp e o gargalo de hoje. A conversa segue no WhatsApp.
           </p>
           <div className="mt-4">
             <ContactForm />

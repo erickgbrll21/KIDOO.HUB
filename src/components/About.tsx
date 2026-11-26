@@ -3,51 +3,26 @@ import { SectionLabel } from "./SectionLabel";
 
 export function About() {
   return (
-    <section id="sobre" className="relative overflow-hidden border-t border-moss/10 py-20 lg:py-36">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-8 top-16 select-none font-display text-[22vw] leading-none font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(53_63_52/0.08)] lg:text-[15rem]"
-      >
-        {"<K/>"}
-      </span>
-
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <SectionLabel index="05">SOBRE</SectionLabel>
-            <h2 className="mt-6 font-display text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.95] font-bold tracking-[-0.045em]">
-              Somos a KIDOO HUB.
-            </h2>
-            <p className="mt-6 max-w-lg font-display text-[clamp(1.25rem,4.6vw,1.9rem)] leading-snug font-medium tracking-[-0.02em] text-moss/70">
-              Tecnologia não precisa ser complicada. Precisa gerar resultado.
-            </p>
-            <p className="mt-10 inline-flex items-center gap-3 rounded-full bg-moss px-4 py-2 font-mono text-[11px] tracking-[0.2em] text-white">
-              TECHNOLOGY & GROWTH HUB
+    <section id="sobre" className="relative border-t border-linha bg-paper py-20 lg:py-36">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:px-10">
+        <Reveal className="lg:col-span-6">
+          <SectionLabel index="05">SOBRE</SectionLabel>
+          <h2 className="mt-6 font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-[0.98] font-bold tracking-[-0.02em]">
+            Somos a Kidoo Hub.
+          </h2>
+          <p className="mt-6 max-w-lg font-display text-2xl leading-snug font-medium tracking-[-0.02em] text-musgo">
+            Tecnologia não precisa ser complicada. Precisa responder o cliente.
+          </p>
+        </Reveal>
+        <div className="space-y-5 text-lg leading-relaxed lg:col-span-5 lg:col-start-8 lg:pt-16">
+          <Reveal>
+            <p>
+              A Kidoo Hub cuida do atendimento no WhatsApp: responde em segundos, 24 horas, por texto ou áudio.
             </p>
           </Reveal>
-
-          <div className="space-y-6 text-lg leading-relaxed text-moss/75 lg:col-span-5 lg:col-start-8 lg:pt-16">
-            <Reveal delay={100}>
-              <p>
-                A KIDOO HUB nasceu para conectar diferentes competências do universo digital dentro de
-                uma única estrutura.
-              </p>
-            </Reveal>
-            <Reveal delay={180}>
-              <p>
-                Unimos <span className="text-moss">desenvolvimento</span>,{" "}
-                <span className="text-moss">automação</span> e{" "}
-                <span className="text-moss">aquisição</span> para criar soluções que ajudam empresas a
-                vender, atender e operar melhor no ambiente digital.
-              </p>
-            </Reveal>
-            <Reveal delay={260}>
-              <p>
-                Mais do que executar serviços isolados, buscamos entender o negócio, identificar
-                oportunidades e conectar as tecnologias certas para cada desafio.
-              </p>
-            </Reveal>
-          </div>
+          <Reveal delay={120}>
+            <p>Agenda, confirma e passa para a sua equipe o que é dela. O valor sai na conversa do Raio-X.</p>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,13 +1,18 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-moss: #353f34;
-  --color-moss-deep: #2a3229;
-  --color-paper: #ffffff;
+  --color-moss: #2d3d30;
+  --color-moss-deep: #141815;
+  --color-paper: #f6f7f4;
+  --color-lima: #c8f169;
+  --color-folha: #558b5f;
+  --color-verde-claro: #7fb089;
+  --color-tinta: #18201a;
+  --color-musgo: #6b746c;
+  --color-linha: #dde2dc;
   --font-display: var(--font-display-face);
   --font-sans: var(--font-sans-face);
   --font-mono: var(--font-mono-face);
-  --font-serif: var(--font-serif-face), "Times New Roman", serif;
 }
 
 html {
@@ -17,11 +22,19 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #353f34;
+  background: #f6f7f4;
+  color: #18201a;
   font-family: var(--font-sans-face), sans-serif;
   overflow-x: clip;
-  -webkit-tap-highlight-color: rgb(53 63 52 / 0.12);
+  -webkit-tap-highlight-color: rgb(45 61 48 / 0.12);
+}
+
+body.cookies-abertos {
+  padding-bottom: 8.5rem;
+}
+
+body.cookies-abertos .whatsapp-flutuante {
+  bottom: calc(8.5rem + env(safe-area-inset-bottom));
 }
 
 @media (max-width: 639px) {
@@ -38,7 +51,7 @@ body {
 }
 
 ::selection {
-  background: #353f34;
+  background: #2d3d30;
   color: #ffffff;
 }
 
