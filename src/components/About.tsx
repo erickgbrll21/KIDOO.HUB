@@ -6,7 +6,7 @@ export function About() {
     <section id="sobre" className="relative border-t border-linha bg-paper py-20 lg:py-36">
       <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:px-10">
         <Reveal className="lg:col-span-6">
-          <SectionLabel index="05">SOBRE</SectionLabel>
+          <SectionLabel index="03">SOBRE</SectionLabel>
           <h2 className="mt-6 font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-[0.98] font-bold tracking-[-0.02em]">
             Somos a Kidoo Hub.
           </h2>

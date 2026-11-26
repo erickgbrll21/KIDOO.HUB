@@ -37,8 +37,8 @@ export function Hero() {
           >
             Raio-X do atendimento grátis
           </Link>
-          <a href="#como-opera" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 px-5 text-sm font-semibold text-white">
-            Como funciona
+          <a href="#por-que-hub" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 px-5 text-sm font-semibold text-white">
+            Por que agora
           </a>
         </div>
       </div>

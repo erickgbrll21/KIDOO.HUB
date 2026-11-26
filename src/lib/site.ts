@@ -1,10 +1,8 @@
-// Número interno de alertas. Trocar whatsappNumber por WHATSAPP_SOFIA
-// só no dia em que o Pedro avisar que a Sofia está ligada.
 export const WHATSAPP_SOFIA = "5531975531340";
 
 export const CONTACT = {
-  whatsappNumber: "5531995870862",
-  whatsapp: "https://wa.me/5531995870862?text=Ol%C3%A1%2C%20Kidoo%20Hub!",
+  whatsappNumber: WHATSAPP_SOFIA,
+  whatsapp: `https://wa.me/${WHATSAPP_SOFIA}?text=${encodeURIComponent("Olá, Kidoo Hub!")}`,
   email: "mailto:contato@kidoohub.com.br?subject=Solicita%C3%A7%C3%A3o%20de%20contato",
   instagram: "https://www.instagram.com/kidoo.hub/",
   linkedin: "https://linkedin.com/company/kidoohub",
@@ -18,7 +16,7 @@ export const whatsappClinicas = `https://wa.me/${WHATSAPP_SOFIA}?text=${encodeUR
 export const CLINICAS_NO_AR = false;
 
 export const NAV = [
-  { label: "Como funciona", href: "/#como-opera" },
+  { label: "Por que agora", href: "/#por-que-hub" },
   { label: "Sobre", href: "/#sobre" },
   { label: "Contato", href: "/contato" },
 ];

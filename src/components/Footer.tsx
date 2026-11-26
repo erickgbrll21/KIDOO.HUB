@@ -4,7 +4,7 @@ import { WhatsAppLink } from "./WhatsAppLink";
 import { CONTACT } from "@/lib/site";
 
 const NAV = [
-  { label: "Como funciona", href: "/#como-opera" },
+  { label: "Por que agora", href: "/#por-que-hub" },
   { label: "Sobre", href: "/#sobre" },
   { label: "Contato", href: "/contato" },
   { label: "Política de Privacidade", href: "/privacidade" },

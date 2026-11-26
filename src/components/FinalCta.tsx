@@ -2,6 +2,8 @@ import Link from "next/link";
 import MetallicPaint from "./MetallicPaint";
 import { JourneyArch } from "./JourneyArch";
 import { Reveal } from "./Reveal";
+import { WhatsAppLink } from "./WhatsAppLink";
+import { CONTACT } from "@/lib/site";
 import metalLogo from "../../public/brand/kidoo-hub-metal.png";
 
 export function FinalCta() {
@@ -42,13 +44,12 @@ export function FinalCta() {
 
             <Reveal>
               <h2 className="max-w-xl font-display text-[clamp(1.85rem,3.4vw,3.15rem)] leading-[1.08] font-bold tracking-[-0.04em]">
-                Seu próximo projeto <span className="text-white/45">pode começar aqui.</span>
+                Nenhuma mensagem <span className="text-white/45">precisa ficar sem resposta.</span>
               </h2>
             </Reveal>
             <Reveal delay={120}>
               <p className="mt-5 max-w-md text-base leading-relaxed text-white/70">
-                Conte para a KIDOO onde sua empresa quer chegar. Nós conectamos tecnologia, estratégia e
-                execução para ajudar a construir o caminho.
+                Peça o Raio-X do atendimento ou fale com a Sofia. Sem preço nesta página: o valor sai na conversa.
               </p>
             </Reveal>
             <Reveal delay={220}>
@@ -57,17 +58,17 @@ export function FinalCta() {
                   href="/contato"
                   className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-white py-3.5 pr-4 pl-7 text-[15px] font-medium text-moss transition-transform hover:-translate-y-0.5 sm:w-auto"
                 >
-                  Falar com a KIDOO
+                  Raio-X do atendimento grátis
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-moss text-white transition-transform group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
-                <Link
-                  href="/contato"
+                <WhatsAppLink
+                  href={CONTACT.whatsapp}
                   className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/25 px-7 py-3.5 text-[15px] font-medium transition-colors hover:border-white hover:bg-white/5 sm:w-auto"
                 >
-                  Solicitar orçamento
-                </Link>
+                  Falar com a Sofia
+                </WhatsAppLink>
               </div>
             </Reveal>
           </div>
